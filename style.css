@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #333;
+}
+
+.title {
+  color: beige;
+}
+
+.title::after {
+  content: "";
+}
+
+.title::before {
+  content: "";
+}
+
+.parrafo {
+  color: beige;
+  font-size: 25px;
+}
+
+.tooltip {
+  display: inline-flex;
+  border: 1px solid beige;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  position: relative;
+  cursor: pointer;
+}
+
+.tooltip::after {
+  content: attr(data-mensaje);
+  position: absolute;
+  left: 25px;
+
+  width: max-content;
+  border: 1px solid beige;
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+.btn {
+  all: unset;
+  border: 1px solid #fefefe;
+  color: #fefefe;
+  text-align: center;
+  cursor: pointer;
+  width: 90px;
+  height: 35px;
+  border-radius: 25px;
+  position: relative;
+  transition: all 0.5s ease;
+
+  &:hover {
+    background-color: #fefefe;
+    border: 1px solid #949494;
+    color: #333;
+  }
+}
+
+.btn-subir::before {
+  content: "⬆️";
+  opacity: 0;
+  transition: all 0.5s ease;
+  position: absolute;
+  left: 5px;
+  top: 6px;
+}
+
+.btn-bajar::after {
+  content: "⬇️";
+  opacity: 0;
+  transition: all 0.5s ease;
+  position: absolute;
+  right: 5px;
+  top: 6px;
+}
+
+.btn-subir:hover::before {
+  opacity: 1;
+}
+.btn-bajar:hover::after {
+  opacity: 1;
+}
+
+.btn-buy {
+  display: block;
+  all: unset;
+  margin-top: 30px;
+  padding: 4px 8px;
+  width: 30px;
+  text-align: center;
+  background-color: rgb(138, 218, 18);
+  border: 2px solid rgb(112, 170, 26);
+  color: #fefefe;
+  border-radius: 6px;
+  transition: all 0.5s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.btn-buy:hover {
+  background-color: rgb(181, 224, 94);
+  letter-spacing: 50px;
+}
+
+.btn-buy::before {
+  content: "u";
+  position: absolute;
+  bottom: 4px;
+  left: 20.3px;
+  color: yellow;
+  transform: translateY(16px);
+  transition: all 0.3s ease;
+}
+
+.btn-buy::after {
+  content: "y";
+  position: absolute;
+  bottom: 4px;
+  left: 29.3px;
+  color: red;
+  transform: translateY(16px);
+  transition: all 0.3s ease;
+}
+
+.btn-buy:hover::before,
+.btn-buy:hover::after {
+  transform: translateY(0);
+}
